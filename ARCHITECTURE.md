@@ -28,7 +28,7 @@ La primera versión debe usar SSE para streaming. WebSocket queda como evolució
 
 ## Entorno de pruebas
 
-Las pruebas se corren con Docker en la miniPc del taller. Si ya hay un contenedor de base de datos encendido se **reusa** (se crea dentro una base propia por corrida), nunca se levanta otro. El contenedor de pruebas entra a la misma red de Docker que la base y se conecta por nombre y puerto interno.
+Las pruebas se corren con Docker en la miniPc del taller. Si ya hay un contenedor de base de datos encendido se **reusa** (se crea dentro una base propia de pruebas), nunca se levanta otro. El contenedor de pruebas entra a la misma red de Docker que la base y se conecta por nombre y puerto interno.
 
 ## Puerta de calidad
 

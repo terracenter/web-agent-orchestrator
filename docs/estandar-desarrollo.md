@@ -22,7 +22,7 @@ Reglas fijas del proyecto. Toda tarea que no las cumpla no pasa la puerta de cal
 
 ## 3. Orden del código
 
-- Estructura: `cmd/`, `internal/`, `migrations/`, `web/templates/{layouts,components,partials,pages}` y `web/static/`.
+- Estructura: `cmd/`, `internal/`, `migrations/`, `web/templates/{layouts,components,pages}` y `web/static/`.
 - Plantillas atómicas: un componente por archivo, sin HTML repetido.
 - `gofmt`, `go vet` y el linter del proyecto en verde antes de abrir el PR.
 
@@ -37,7 +37,7 @@ Reglas fijas del proyecto. Toda tarea que no las cumpla no pasa la puerta de cal
 ## 5. Entorno de pruebas
 
 - Las pruebas corren con Docker en la miniPc del taller.
-- Si ya hay un contenedor de PostgreSQL encendido se reusa: se crea dentro una base propia por corrida y se limpia al terminar.
+- Si ya hay un contenedor de PostgreSQL encendido se reusa: se crea dentro una base propia de pruebas (las migraciones son idempotentes, así que se puede reutilizar entre corridas) y se limpia al terminar.
 - El contenedor de la aplicación entra a la misma red de Docker que la base y se conecta por nombre y puerto interno.
 - La misma versión de PostgreSQL en pruebas y en uso real.
 

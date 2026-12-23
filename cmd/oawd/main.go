@@ -14,6 +14,7 @@ import (
 	"github.com/terracenter/web-agent-orchestrator/internal/config"
 	"github.com/terracenter/web-agent-orchestrator/internal/orq"
 	"github.com/terracenter/web-agent-orchestrator/internal/server"
+	"github.com/terracenter/web-agent-orchestrator/internal/store"
 )
 
 func main() {
@@ -42,6 +43,19 @@ func correr() error {
 
 	ctx, parar := signal.NotifyContext(context.Background(), syscall.SIGINT, syscall.SIGTERM)
 	defer parar()
+
+	// La base es opcional para la pantalla: si no hay URL configurada, el panel
+	// funciona solo leyendo el motor. Si la hay, se migra al arrancar.
+	if cfg.BaseDeDatos != "" {
+		almacen, err := store.Abrir(ctx, cfg.BaseDeDatos)
+		if err != nil {
+			return err
+		}
+		defer almacen.Cerrar()
+		if err := almacen.Migrar(ctx, cfg.MigracionesDir); err != nil {
+			return err
+		}
+	}
 
 	errServidor := make(chan error, 1)
 	go func() { errServidor <- srv.ListenAndServe() }()

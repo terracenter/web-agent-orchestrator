@@ -59,6 +59,7 @@ func (a *Almacen) Migrar(ctx context.Context, dir string) error {
 			continue
 		}
 
+		// #nosec G304 -- la ruta sale de la carpeta de migraciones configurada, no de entrada externa.
 		sql, err := os.ReadFile(archivo)
 		if err != nil {
 			return err

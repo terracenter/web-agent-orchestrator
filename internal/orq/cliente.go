@@ -25,6 +25,7 @@ func Nuevo(binario string, limite time.Duration) *Cliente {
 }
 
 func ejecutar(ctx context.Context, nombre string, args ...string) ([]byte, error) {
+	// #nosec G204 -- el binario y los argumentos vienen de config y constantes, nunca de entrada del usuario.
 	return exec.CommandContext(ctx, nombre, args...).Output()
 }
 
