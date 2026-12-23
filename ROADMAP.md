@@ -10,12 +10,15 @@
 - [ ] Definir API de tareas.
 - [ ] Definir contrato de eventos.
 - [ ] Definir modelo de sesiones y proyectos.
-- [ ] Decidir límites Go/Rust/frontend.
+- [x] Decidir límites Go/Rust/frontend: Go para web, API, sesiones y observabilidad; Rust para la ejecución; HTMX para la interfaz (2026-12-23).
 - [ ] Prototipar flujos principales.
 
 ## Fase 1 — Consola mínima
 
 - [ ] Autenticación local.
+- [ ] Entorno de pruebas con Docker en la miniPc, reusando el PostgreSQL encendido (no levantar otro).
+- [ ] Prueba de ausencia de hardcode.
+- [ ] Puerta de calidad: QA escribe las pruebas y deja recibo VERDE antes de unir.
 - [ ] Lista y creación de sesiones.
 - [ ] Crear tarea y asignar `task_id`.
 - [ ] Streaming SSE.

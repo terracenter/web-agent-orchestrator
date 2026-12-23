@@ -13,8 +13,8 @@ OAW será una interfaz web AGPLv3 para orquestar, supervisar y auditar agentes, 
 |---|---|---|
 | Control plane | Go | API web, auth, sesiones, Observer y cuotas |
 | Ejecución | Rust | políticas, sandbox, delegación, failover y receipts |
-| UI | Por definir | navegador, móvil y futura PWA |
-| Datos | PostgreSQL/SQLite + Engram/Kuzu | estado operativo, memoria y relaciones |
+| UI | Go templates + HTMX + Alpine.js + Tailwind CSS | navegador, móvil y futura PWA |
+| Datos | PostgreSQL 17 (con pgvector) + Engram/Kuzu | estado operativo, memoria y relaciones |
 
 ## Seguridad
 
@@ -35,6 +35,7 @@ OAW toma ideas de `agent-orchestrator`, Orque y [`hermes-webui`](https://github.
 - [Seguridad](SECURITY.md)
 - [Releases](RELEASES.md)
 - [Contribución](CONTRIBUTING.md)
+- [Estándar de desarrollo](docs/estandar-desarrollo.md)
 - [Créditos](CREDITS.md)
 
 ## Licencia
