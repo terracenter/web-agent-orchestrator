@@ -1,0 +1,24 @@
+{{define "contenido"}}
+<h1>Agentes</h1>
+{{if .Agentes}}
+<table class="tabla">
+  <thead>
+    <tr><th>Agente</th><th>Proveedor</th><th>Modelo</th><th>Costo</th><th>Uso</th><th>Verificado</th></tr>
+  </thead>
+  <tbody>
+  {{range .Agentes}}
+    <tr>
+      <td>{{.Nombre}}</td>
+      <td>{{.Proveedor}}</td>
+      <td>{{.Modelo}}</td>
+      <td>{{.NivelCosto}}</td>
+      <td>{{.UsoPara}}</td>
+      <td>{{if .Verificado}}si{{else}}no{{end}}</td>
+    </tr>
+  {{end}}
+  </tbody>
+</table>
+{{else}}
+<p>El catalogo vino vacio.</p>
+{{end}}
+{{end}}

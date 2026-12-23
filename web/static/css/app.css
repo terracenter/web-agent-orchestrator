@@ -1,0 +1,44 @@
+/* Estilos base del Centro de Control. Los colores y medidas viven en variables
+   para que un cambio de tema no obligue a tocar cada regla. */
+
+:root {
+  --fondo: #0f1115;
+  --superficie: #171a21;
+  --borde: #2a2f3a;
+  --texto: #e6e8ec;
+  --texto-suave: #9aa3b2;
+  --acento: #5b9dff;
+  --radio: 8px;
+  --espacio: 16px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--fondo);
+  color: var(--texto);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  line-height: 1.5;
+}
+
+a { color: var(--acento); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.navegacion {
+  display: flex;
+  gap: var(--espacio);
+  align-items: center;
+  padding: var(--espacio);
+  border-bottom: 1px solid var(--borde);
+  background: var(--superficie);
+}
+
+.navegacion .marca { font-weight: 700; color: var(--texto); }
+
+.contenido { padding: var(--espacio); max-width: 1100px; margin: 0 auto; }
+
+.tabla { width: 100%; border-collapse: collapse; background: var(--superficie); border-radius: var(--radio); overflow: hidden; }
+.tabla th, .tabla td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--borde); }
+.tabla th { color: var(--texto-suave); font-weight: 600; }
+.tabla tr:last-child td { border-bottom: none; }

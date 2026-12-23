@@ -1,0 +1,27 @@
+# Pruebas en Docker. Reusa el PostgreSQL que ya esta encendido en la miniPc:
+# no se levanta otra base de datos.
+#
+# Uso en la miniPc (desde la copia del repo):
+#   OAW_RED_PRUEBAS=<red-de-humanbyte-postgres> \
+#   OAW_DATABASE_URL=postgres://<usuario>:<clave>@humanbyte-postgres:5432/centro_control_test?sslmode=disable \
+#   docker compose -f compose.test.yml run --rm tests
+#
+# La red y la URL se piden por entorno a proposito: no se escriben datos de
+# conexion en el repo.
+
+services:
+  tests:
+    image: ${OAW_IMAGEN_GO:-golang:1.24}
+    working_dir: /src
+    volumes:
+      - .:/src
+    environment:
+      OAW_DATABASE_URL: ${OAW_DATABASE_URL:?define OAW_DATABASE_URL}
+    networks:
+      - pruebas
+    command: ["sh", "-c", "go test ./... -count=1"]
+
+networks:
+  pruebas:
+    external: true
+    name: ${OAW_RED_PRUEBAS:?define OAW_RED_PRUEBAS}

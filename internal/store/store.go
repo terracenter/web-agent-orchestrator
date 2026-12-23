@@ -1,0 +1,120 @@
+// Paquete store: acceso a PostgreSQL, el estado propio del panel.
+package store
+
+import (
+	"context"
+	"fmt"
+	"os"
+	"path/filepath"
+	"sort"
+	"strings"
+
+	"github.com/jackc/pgx/v5/pgxpool"
+)
+
+// Almacen envuelve el pool de conexiones.
+type Almacen struct {
+	pool *pgxpool.Pool
+}
+
+// Abrir conecta y comprueba que la base responde.
+func Abrir(ctx context.Context, url string) (*Almacen, error) {
+	pool, err := pgxpool.New(ctx, url)
+	if err != nil {
+		return nil, fmt.Errorf("conectando a la base: %w", err)
+	}
+	if err := pool.Ping(ctx); err != nil {
+		pool.Close()
+		return nil, fmt.Errorf("la base no responde: %w", err)
+	}
+	return &Almacen{pool: pool}, nil
+}
+
+// Cerrar suelta las conexiones.
+func (a *Almacen) Cerrar() { a.pool.Close() }
+
+// Migrar aplica en orden los .sql de la carpeta que aun no esten registrados.
+func (a *Almacen) Migrar(ctx context.Context, dir string) error {
+	if _, err := a.pool.Exec(ctx, `CREATE TABLE IF NOT EXISTS migraciones_aplicadas (
+		nombre text PRIMARY KEY,
+		aplicada_en timestamptz NOT NULL DEFAULT now()
+	)`); err != nil {
+		return fmt.Errorf("creando la tabla de migraciones: %w", err)
+	}
+
+	archivos, err := filepath.Glob(filepath.Join(dir, "*.sql"))
+	if err != nil {
+		return err
+	}
+	sort.Strings(archivos)
+
+	for _, archivo := range archivos {
+		nombre := filepath.Base(archivo)
+
+		var existe bool
+		if err := a.pool.QueryRow(ctx, `SELECT EXISTS (SELECT 1 FROM migraciones_aplicadas WHERE nombre = $1)`, nombre).Scan(&existe); err != nil {
+			return err
+		}
+		if existe {
+			continue
+		}
+
+		sql, err := os.ReadFile(archivo)
+		if err != nil {
+			return err
+		}
+
+		tx, err := a.pool.Begin(ctx)
+		if err != nil {
+			return err
+		}
+		if _, err := tx.Exec(ctx, string(sql)); err != nil {
+			_ = tx.Rollback(ctx)
+			return fmt.Errorf("aplicando %s: %w", nombre, err)
+		}
+		if _, err := tx.Exec(ctx, `INSERT INTO migraciones_aplicadas (nombre) VALUES ($1)`, nombre); err != nil {
+			_ = tx.Rollback(ctx)
+			return err
+		}
+		if err := tx.Commit(ctx); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+// Tablas lista las tablas propias (sin las internas), util para pruebas y salud.
+func (a *Almacen) Tablas(ctx context.Context) ([]string, error) {
+	filas, err := a.pool.Query(ctx, `SELECT tablename FROM pg_tables WHERE schemaname = 'public' ORDER BY tablename`)
+	if err != nil {
+		return nil, err
+	}
+	defer filas.Close()
+
+	var tablas []string
+	for filas.Next() {
+		var nombre string
+		if err := filas.Scan(&nombre); err != nil {
+			return nil, err
+		}
+		tablas = append(tablas, nombre)
+	}
+	return tablas, filas.Err()
+}
+
+// Limpiar borra las tablas del proyecto (solo para entornos de prueba).
+func (a *Almacen) Limpiar(ctx context.Context) error {
+	tablas, err := a.Tablas(ctx)
+	if err != nil {
+		return err
+	}
+	for _, tabla := range tablas {
+		if strings.HasPrefix(tabla, "migraciones_aplicadas") {
+			continue
+		}
+		if _, err := a.pool.Exec(ctx, `DROP TABLE IF EXISTS `+tabla+` CASCADE`); err != nil {
+			return err
+		}
+	}
+	return nil
+}

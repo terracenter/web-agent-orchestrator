@@ -1,0 +1,15 @@
+{{define "base"}}<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{.Titulo}} · OAW</title>
+  <link rel="stylesheet" href="/estaticos/css/app.css">
+</head>
+<body>
+  {{template "navegacion" .}}
+  <main class="contenido">
+    {{template "contenido" .}}
+  </main>
+</body>
+</html>{{end}}
