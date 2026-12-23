@@ -37,7 +37,7 @@ Reglas fijas del proyecto. Toda tarea que no las cumpla no pasa la puerta de cal
 ## 5. Entorno de pruebas
 
 - Las pruebas corren con Docker en la miniPc del taller.
-- Si ya hay un contenedor de PostgreSQL encendido se reusa: se crea dentro una base propia de pruebas (las migraciones son idempotentes, así que se puede reutilizar entre corridas) y se limpia al terminar.
+- Si ya hay un contenedor de PostgreSQL encendido se reusa con una base propia de pruebas (`centro_control_test`): el test de migraciones limpia sus tablas al terminar y las migraciones son idempotentes, así que la base se puede reutilizar entre corridas.
 - El contenedor de la aplicación entra a la misma red de Docker que la base y se conecta por nombre y puerto interno.
 - La misma versión de PostgreSQL en pruebas y en uso real.
 

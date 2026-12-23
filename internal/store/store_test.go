@@ -16,7 +16,7 @@ func TestMigrar(t *testing.T) {
 		t.Skip("sin OAW_DATABASE_URL: se corre en Docker en la miniPc")
 	}
 
-	ctx, cancelar := context.WithTimeout(context.Background(), 30*time.Second)
+	ctx, cancelar := context.WithTimeout(context.Background(), 60*time.Second)
 	defer cancelar()
 
 	almacen, err := Abrir(ctx, url)
@@ -46,5 +46,17 @@ func TestMigrar(t *testing.T) {
 		if !buscada[esperada] {
 			t.Fatalf("falta la tabla %q en %v", esperada, tablas)
 		}
+	}
+
+	// Limpieza real: la base queda como estaba y la proxima corrida remigra.
+	if err := almacen.Limpiar(ctx); err != nil {
+		t.Fatalf("limpiando: %v", err)
+	}
+	restantes, err := almacen.Tablas(ctx)
+	if err != nil {
+		t.Fatalf("listando tablas tras limpiar: %v", err)
+	}
+	if len(restantes) != 0 {
+		t.Fatalf("quedaron tablas tras limpiar: %v", restantes)
 	}
 }

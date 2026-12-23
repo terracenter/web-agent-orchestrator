@@ -1,4 +1,3 @@
-// Paquete store: acceso a PostgreSQL, el estado propio del panel.
 package store
 
 import (
@@ -7,8 +6,8 @@ import (
 	"os"
 	"path/filepath"
 	"sort"
-	"strings"
 
+	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
 )
 
@@ -84,7 +83,7 @@ func (a *Almacen) Migrar(ctx context.Context, dir string) error {
 	return nil
 }
 
-// Tablas lista las tablas propias (sin las internas), util para pruebas y salud.
+// Tablas lista las tablas del esquema public, incluida la de migraciones.
 func (a *Almacen) Tablas(ctx context.Context) ([]string, error) {
 	filas, err := a.pool.Query(ctx, `SELECT tablename FROM pg_tables WHERE schemaname = 'public' ORDER BY tablename`)
 	if err != nil {
@@ -103,17 +102,16 @@ func (a *Almacen) Tablas(ctx context.Context) ([]string, error) {
 	return tablas, filas.Err()
 }
 
-// Limpiar borra las tablas del proyecto (solo para entornos de prueba).
+// Limpiar borra todas las tablas (solo para entornos de prueba): deja la base
+// como la encontro, para que la proxima corrida vuelva a migrar desde cero.
 func (a *Almacen) Limpiar(ctx context.Context) error {
 	tablas, err := a.Tablas(ctx)
 	if err != nil {
 		return err
 	}
 	for _, tabla := range tablas {
-		if strings.HasPrefix(tabla, "migraciones_aplicadas") {
-			continue
-		}
-		if _, err := a.pool.Exec(ctx, `DROP TABLE IF EXISTS `+tabla+` CASCADE`); err != nil {
+		sentencia := fmt.Sprintf("DROP TABLE IF EXISTS %s CASCADE", pgx.Identifier{tabla}.Sanitize())
+		if _, err := a.pool.Exec(ctx, sentencia); err != nil {
 			return err
 		}
 	}

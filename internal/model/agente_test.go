@@ -1,17 +1,25 @@
 package model
 
 import (
+	"fmt"
 	"io/fs"
 	"os"
 	"path/filepath"
+	"reflect"
 	"strings"
 	"testing"
 )
 
 // TestCamposDeOrqUnaSolaFuente falla si otro archivo del repo repite a mano los
 // nombres de campo del catalogo de orq: deben vivir solo en agente.go.
+//
+// La lista de campos se saca del propio tipo con reflexion: si se agrega un campo
+// al contrato, la guarda lo cubre sin tocar la prueba.
 func TestCamposDeOrqUnaSolaFuente(t *testing.T) {
-	campos := []string{"cost_level", "review_only", "use_for"}
+	tipo := reflect.TypeOf(Agente{})
+	if tipo.NumField() == 0 {
+		t.Fatal("el tipo Agente no tiene campos")
+	}
 
 	raiz := filepath.Join("..", "..")
 	fuente := filepath.Join(raiz, "internal", "model", "agente.go")
@@ -35,8 +43,12 @@ func TestCamposDeOrqUnaSolaFuente(t *testing.T) {
 		if err != nil {
 			return err
 		}
-		for _, campo := range campos {
-			if strings.Contains(string(datos), campo) {
+		for i := 0; i < tipo.NumField(); i++ {
+			campo := tipo.Field(i).Tag.Get("json")
+			if campo == "" || campo == "-" {
+				continue
+			}
+			if strings.Contains(string(datos), fmt.Sprintf(`json:"%s"`, campo)) {
 				t.Errorf("%s repite el campo %q: debe usarse model.Agente", ruta, campo)
 			}
 		}

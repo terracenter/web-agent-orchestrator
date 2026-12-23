@@ -11,12 +11,13 @@
 
 services:
   tests:
-    image: ${OAW_IMAGEN_GO:-golang:1.24}
+    image: ${OAW_IMAGEN_GO:-golang:1.27-alpine}
     working_dir: /src
     volumes:
       - .:/src
     environment:
       OAW_DATABASE_URL: ${OAW_DATABASE_URL:?define OAW_DATABASE_URL}
+      GOTOOLCHAIN: auto
     networks:
       - pruebas
     command: ["sh", "-c", "go test ./... -count=1"]
