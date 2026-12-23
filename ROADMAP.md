@@ -19,6 +19,7 @@
 - [ ] Entorno de pruebas con Docker en la miniPc, reusando el PostgreSQL encendido (no levantar otro).
 - [ ] Prueba de ausencia de hardcode.
 - [ ] Puerta de calidad: QA escribe las pruebas y deja recibo VERDE antes de unir.
+- [ ] Cadena de compilación de Tailwind sobre las plantillas (hoy hay CSS propio con las mismas variables).
 - [ ] Lista y creación de sesiones.
 - [ ] Crear tarea y asignar `task_id`.
 - [ ] Streaming SSE.
