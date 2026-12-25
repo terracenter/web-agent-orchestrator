@@ -29,6 +29,9 @@ Todo se lee del entorno; los nombres y sus valores por defecto viven en `interna
 | `OAW_DIRECCION` | dirección donde escucha el servidor | `:8095` |
 | `OAW_DATABASE_URL` | PostgreSQL del panel | vacío (sin base) |
 | `OAW_ORQ_BIN` | binario de `orq` | `orq` |
+| `OAW_PLANTILLAS` | carpeta de las plantillas HTML | `web/templates` |
+| `OAW_ESTATICOS` | carpeta de los archivos estáticos (CSS, JS) | `web/static` |
+| `OAW_MIGRACIONES` | carpeta de las migraciones SQL | `migrations` |
 | `OAW_OBSERVER_URL` | API de Observer-LLM | vacío (sin Observer) |
 | `OAW_OBSERVER_USUARIO` / `OAW_OBSERVER_CLAVE` | sesión con la que se consulta Observer | vacío |
 
