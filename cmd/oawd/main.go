@@ -12,6 +12,7 @@ import (
 	"time"
 
 	"github.com/terracenter/web-agent-orchestrator/internal/config"
+	"github.com/terracenter/web-agent-orchestrator/internal/observer"
 	"github.com/terracenter/web-agent-orchestrator/internal/orq"
 	"github.com/terracenter/web-agent-orchestrator/internal/server"
 	"github.com/terracenter/web-agent-orchestrator/internal/store"
@@ -33,7 +34,12 @@ func correr() error {
 	}
 
 	cliente := orq.Nuevo(cfg.BinarioOrq, cfg.LimiteOrq)
-	manejador := server.Nuevo(cliente, plantillas, cfg.EstaticosDir)
+	// Observer es opcional: sin URL, la pantalla de capacidad lo dice y el resto funciona.
+	var capacidad server.LectorCapacidad
+	if cfg.ObserverURL != "" {
+		capacidad = observer.Nuevo(cfg.ObserverURL, cfg.ObserverUsuario, cfg.ObserverClave, cfg.LimiteObserver)
+	}
+	manejador := server.Nuevo(cliente, capacidad, plantillas, cfg.EstaticosDir)
 
 	srv := &http.Server{
 		Addr:              cfg.Direccion,

@@ -1,0 +1,27 @@
+{{define "contenido"}}
+<h1>Capacidad</h1>
+{{if .Mensaje}}<p class="aviso">{{.Mensaje}}</p>{{end}}
+{{if .Capacidades}}
+<table class="tabla">
+  <thead>
+    <tr><th>Agente</th><th>Proveedor</th><th>Modelo</th><th>Ventana</th><th>Usado</th><th>Queda</th><th>Se reinicia</th><th>Medido</th></tr>
+  </thead>
+  <tbody>
+  {{range .Capacidades}}
+    <tr>
+      <td>{{.Agente}}</td>
+      <td>{{.Proveedor}}</td>
+      <td>{{.Modelo}}</td>
+      <td>{{.Ventana}}</td>
+      <td>{{if .Usado}}{{.Usado}}%{{else}}sin dato{{end}}</td>
+      <td>{{if .Restante}}{{.Restante}}%{{else}}sin dato{{end}}</td>
+      <td>{{if .ReiniciaEn}}{{.ReiniciaEn.Format "2006-01-02 15:04"}}{{else}}sin dato{{end}}</td>
+      <td>{{.CapturadoEn.Format "2006-01-02 15:04"}}</td>
+    </tr>
+  {{end}}
+  </tbody>
+</table>
+{{else if not .Mensaje}}
+<p>Observer no devolvio capacidad.</p>
+{{end}}
+{{end}}
