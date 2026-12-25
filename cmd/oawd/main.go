@@ -39,11 +39,9 @@ func correr() error {
 	if cfg.ObserverURL != "" {
 		capacidad = observer.Nuevo(cfg.ObserverURL, cfg.ObserverUsuario, cfg.ObserverClave, cfg.LimiteObserver)
 	}
-	manejador := server.Nuevo(cliente, capacidad, plantillas, cfg.EstaticosDir)
 
 	srv := &http.Server{
 		Addr:              cfg.Direccion,
-		Handler:           manejador,
 		ReadHeaderTimeout: 5 * time.Second,
 	}
 
@@ -51,7 +49,8 @@ func correr() error {
 	defer parar()
 
 	// La base es opcional para la pantalla: si no hay URL configurada, el panel
-	// funciona solo leyendo el motor. Si la hay, se migra al arrancar.
+	// funciona solo leyendo el motor y el tablero lo avisa. Si la hay, se migra.
+	var tareas server.AlmacenTareas
 	if cfg.BaseDeDatos != "" {
 		almacen, err := store.Abrir(ctx, cfg.BaseDeDatos)
 		if err != nil {
@@ -61,7 +60,10 @@ func correr() error {
 		if err := almacen.Migrar(ctx, cfg.MigracionesDir); err != nil {
 			return err
 		}
+		tareas = almacen
 	}
+
+	srv.Handler = server.Nuevo(cliente, capacidad, tareas, plantillas, cfg.EstaticosDir)
 
 	errServidor := make(chan error, 1)
 	go func() { errServidor <- srv.ListenAndServe() }()

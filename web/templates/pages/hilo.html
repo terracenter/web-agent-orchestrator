@@ -1,0 +1,13 @@
+{{define "contenido"}}
+{{if .Mensaje}}<p class="aviso">{{.Mensaje}}</p>{{end}}
+{{if .Tarea.ID}}
+<h1>{{.Tarea.Titulo}}</h1>
+<p>Estado: <strong>{{.Tarea.Estado}}</strong> · Creada: {{.Tarea.CreadaEn.Format "2006-01-02 15:04"}} · Actualizada: {{.Tarea.ActualizadaEn.Format "2006-01-02 15:04"}}</p>
+<h2>Hilo</h2>
+<ol class="hilo">
+{{range .Eventos}}
+  <li><time>{{.CreadoEn.Format "2006-01-02 15:04"}}</time> <strong>{{.Tipo}}</strong> <code>{{.Datos}}</code></li>
+{{end}}
+</ol>
+{{end}}
+{{end}}

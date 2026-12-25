@@ -1,0 +1,23 @@
+{{define "tablero"}}
+<div id="tablero">
+  {{if .Mensaje}}<p class="aviso">{{.Mensaje}}</p>{{end}}
+  <div class="columnas">
+  {{range .Columnas}}
+    <section class="columna">
+      <h2>{{.Estado}} <span class="cuenta">{{len .Tareas}}</span></h2>
+      {{range .Tareas}}{{$tarea := .}}
+      <article class="tarjeta">
+        <a href="/hilos/{{$tarea.ID}}">{{$tarea.Titulo}}</a>
+        <form hx-post="/tareas/{{$tarea.ID}}/estado" hx-target="#tablero" hx-swap="outerHTML">
+          <select name="estado">
+          {{range $.Estados}}<option value="{{.}}" {{if eq . $tarea.Estado}}selected{{end}}>{{.}}</option>{{end}}
+          </select>
+          <button type="submit">Mover</button>
+        </form>
+      </article>
+      {{end}}
+    </section>
+  {{end}}
+  </div>
+</div>
+{{end}}
