@@ -16,6 +16,18 @@ OAW será una interfaz web AGPLv3 para orquestar, supervisar y auditar agentes, 
 | UI | Go templates + HTMX + Alpine.js + Tailwind CSS | navegador, móvil y futura PWA |
 | Datos | PostgreSQL 17 (con pgvector) + Engram/Kuzu | estado operativo, memoria y relaciones |
 
+## Configuración
+
+Todo se lee del entorno (los nombres y sus valores por defecto viven en `internal/config`):
+
+| Variable | Para qué |
+|---|---|
+| `OAW_DIRECCION` | dirección del servidor (por defecto `:8095`) |
+| `OAW_DATABASE_URL` | PostgreSQL; sin ella el panel funciona solo leyendo el motor |
+| `OAW_ORQ_BIN` | binario de `orq` (por defecto `orq`) |
+| `OAW_OBSERVER_URL` | API de Observer-LLM; sin ella la pantalla de capacidad avisa de que falta |
+| `OAW_OBSERVER_USUARIO` / `OAW_OBSERVER_CLAVE` | sesión con la que se consulta Observer |
+
 ## Seguridad
 
 - El navegador nunca ejecutará agentes directamente.

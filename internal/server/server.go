@@ -18,26 +18,35 @@ type ListadorAgentes interface {
 	Agentes(ctx context.Context) ([]model.Agente, error)
 }
 
+// LectorCapacidad es lo que el servidor necesita de Observer.
+type LectorCapacidad interface {
+	Capacidad(ctx context.Context) ([]model.Capacidad, error)
+}
+
 // Servidor arma las rutas del Centro de Control.
 type Servidor struct {
 	agentes    ListadorAgentes
+	capacidad  LectorCapacidad // nil: Observer no configurado
 	plantillas map[string]*template.Template
 	estaticos  string
 }
 
 // Datos es lo que recibe cada plantilla.
 type Datos struct {
-	Titulo  string
-	Agentes []model.Agente
+	Titulo      string
+	Agentes     []model.Agente
+	Capacidades []model.Capacidad
+	Mensaje     string
 }
 
 // Nuevo construye el manejador HTTP.
-func Nuevo(agentes ListadorAgentes, plantillas map[string]*template.Template, estaticos string) http.Handler {
-	s := &Servidor{agentes: agentes, plantillas: plantillas, estaticos: estaticos}
+func Nuevo(agentes ListadorAgentes, capacidad LectorCapacidad, plantillas map[string]*template.Template, estaticos string) http.Handler {
+	s := &Servidor{agentes: agentes, capacidad: capacidad, plantillas: plantillas, estaticos: estaticos}
 
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /{$}", s.inicio)
 	mux.HandleFunc("GET /agentes", s.listaAgentes)
+	mux.HandleFunc("GET /capacidad", s.listaCapacidad)
 	mux.HandleFunc("GET /salud", s.salud)
 	mux.Handle("GET /estaticos/", http.StripPrefix("/estaticos/", http.FileServer(http.Dir(estaticos))))
 	return mux
@@ -83,6 +92,21 @@ func (s *Servidor) listaAgentes(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	s.pintar(w, "agentes", Datos{Titulo: "Agentes", Agentes: agentes})
+}
+
+func (s *Servidor) listaCapacidad(w http.ResponseWriter, r *http.Request) {
+	if s.capacidad == nil {
+		s.pintar(w, "capacidad", Datos{Titulo: "Capacidad", Mensaje: "Observer no esta configurado (falta OAW_OBSERVER_URL)."})
+		return
+	}
+	capacidades, err := s.capacidad.Capacidad(r.Context())
+	if err != nil {
+		slog.Error("consultando la capacidad de observer", "error", err)
+		w.WriteHeader(http.StatusBadGateway)
+		s.pintar(w, "capacidad", Datos{Titulo: "Capacidad", Mensaje: "No se pudo leer la capacidad de Observer."})
+		return
+	}
+	s.pintar(w, "capacidad", Datos{Titulo: "Capacidad", Capacidades: capacidades})
 }
 
 func (s *Servidor) salud(w http.ResponseWriter, _ *http.Request) {

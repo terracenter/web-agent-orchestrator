@@ -6,23 +6,28 @@ import "time"
 
 // Config reune lo que el proceso necesita para arrancar.
 type Config struct {
-	Direccion      string
-	BaseDeDatos    string
-	BinarioOrq     string
-	PlantillasDir  string
-	EstaticosDir   string
-	MigracionesDir string
-	LimiteOrq      time.Duration
+	Direccion       string
+	BaseDeDatos     string
+	BinarioOrq      string
+	PlantillasDir   string
+	EstaticosDir    string
+	MigracionesDir  string
+	ObserverURL     string
+	ObserverUsuario string
+	ObserverClave   string
+	LimiteOrq       time.Duration
+	LimiteObserver  time.Duration
 }
 
 // Valores por defecto: viven SOLO aqui.
 const (
-	direccionPorDefecto   = ":8095"
-	binarioOrqPorDefecto  = "orq"
-	plantillasPorDefecto  = "web/templates"
-	estaticosPorDefecto   = "web/static"
-	migracionesPorDefecto = "migrations"
-	limiteOrqPorDefecto   = 15 * time.Second
+	direccionPorDefecto      = ":8095"
+	binarioOrqPorDefecto     = "orq"
+	plantillasPorDefecto     = "web/templates"
+	estaticosPorDefecto      = "web/static"
+	migracionesPorDefecto    = "migrations"
+	limiteOrqPorDefecto      = 15 * time.Second
+	limiteObserverPorDefecto = 10 * time.Second
 )
 
 // Cargar arma la configuracion desde el entorno. getenv se inyecta para poder probarla.
@@ -34,7 +39,12 @@ func Cargar(getenv func(string) string) Config {
 		PlantillasDir:  valor(getenv, "OAW_PLANTILLAS", plantillasPorDefecto),
 		EstaticosDir:   valor(getenv, "OAW_ESTATICOS", estaticosPorDefecto),
 		MigracionesDir: valor(getenv, "OAW_MIGRACIONES", migracionesPorDefecto),
-		LimiteOrq:      limiteOrqPorDefecto,
+		// Observer es opcional: sin URL, la pantalla lo dice en vez de fallar al arrancar.
+		ObserverURL:     getenv("OAW_OBSERVER_URL"),
+		ObserverUsuario: getenv("OAW_OBSERVER_USUARIO"),
+		ObserverClave:   getenv("OAW_OBSERVER_CLAVE"),
+		LimiteOrq:       limiteOrqPorDefecto,
+		LimiteObserver:  limiteObserverPorDefecto,
 	}
 }
 
