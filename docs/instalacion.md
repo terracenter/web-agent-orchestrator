@@ -58,6 +58,14 @@ Las claves no se escriben en el repo ni en archivos versionados: van por entorno
    GRANT ALL PRIVILEGES ON DATABASE centro_control TO oaw;
    ```
 
+   Y dentro de esa base, el permiso para crear tablas en el esquema `public`
+   (en PostgreSQL 15 y posteriores el esquema ya no deja crear a cualquiera):
+
+   ```sql
+   \c centro_control
+   GRANT ALL ON SCHEMA public TO oaw;
+   ```
+
 2. Al arrancar, `oawd` aplica solo las migraciones de `migrations/` que falten
    (cada una en una transacción y se registra en `migraciones_aplicadas`).
 
