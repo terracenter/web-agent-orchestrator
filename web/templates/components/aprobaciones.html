@@ -1,0 +1,20 @@
+{{define "aprobaciones"}}
+<div id="aprobaciones">
+  {{if .Mensaje}}<p class="aviso">{{.Mensaje}}</p>{{end}}
+  {{if .Revisiones}}
+  <ul class="revisiones">
+  {{range .Revisiones}}{{$tarea := .}}
+    <li class="tarjeta">
+      <a href="/hilos/{{$tarea.ID}}">{{$tarea.Titulo}}</a>
+      {{range $.Decisiones}}
+      <form hx-post="/aprobaciones/{{$tarea.ID}}/decision" hx-target="#aprobaciones" hx-swap="outerHTML">
+        <input type="hidden" name="estado" value="{{.}}">
+        <button type="submit">Pasar a {{.}}</button>
+      </form>
+      {{end}}
+    </li>
+  {{end}}
+  </ul>
+  {{else}}<p>No hay nada esperando aprobacion.</p>{{end}}
+</div>
+{{end}}

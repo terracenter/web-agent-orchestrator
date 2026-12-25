@@ -28,6 +28,16 @@ Todo se lee del entorno (los nombres y sus valores por defecto viven en `interna
 | `OAW_OBSERVER_URL` | API de Observer-LLM; sin ella la pantalla de capacidad avisa de que falta |
 | `OAW_OBSERVER_USUARIO` / `OAW_OBSERVER_CLAVE` | sesión con la que se consulta Observer |
 
+## Pantallas
+
+| Ruta | Qué muestra |
+|---|---|
+| `/agentes` | el catálogo de agentes del motor `orq` |
+| `/capacidad` | consumo y cupo que quedan, según Observer-LLM |
+| `/tablero` | las tareas en columnas por estado, con alta y movimiento |
+| `/hilos/<id>` | el hilo de una tarea: su estado y todos sus eventos |
+| `/aprobaciones` | las tareas en revisión, con botones para aprobar o rechazar |
+
 ## Seguridad
 
 - El navegador nunca ejecutará agentes directamente.

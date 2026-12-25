@@ -1,0 +1,8 @@
+{{define "contenido"}}
+<h1>Tablero</h1>
+<form class="alta" hx-post="/tareas" hx-target="#tablero" hx-swap="outerHTML">
+  <input type="text" name="titulo" placeholder="Titulo de la tarea" required>
+  <button type="submit">Agregar</button>
+</form>
+{{template "tablero" .}}
+{{end}}
