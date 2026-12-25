@@ -49,6 +49,11 @@ Todo se lee del entorno (los nombres y sus valores por defecto viven en `interna
 
 OAW toma ideas de `agent-orchestrator`, Orque y [`hermes-webui`](https://github.com/nesquena/hermes-webui). Hermes WebUI se distribuye bajo MIT. Las atribuciones completas están en [CREDITS.md](CREDITS.md).
 
+## Uso
+
+- [Instalación y uso](docs/instalacion.md): de cero a la pantalla funcionando (requisitos, configuración, base de datos, pruebas en Docker).
+- [Runbook](docs/runbook.md): qué hacer cuando algo no responde (base, `orq`, Observer), respaldos, rotar claves y actualizar.
+
 ## Documentación
 
 - [Visión](PRODUCT-VISION.md)

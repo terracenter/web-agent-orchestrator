@@ -18,6 +18,11 @@ OAW will be an AGPLv3 web interface for orchestrating, supervising, and auditing
 
 OAW is inspired by `agent-orchestrator`, Orque, and [`hermes-webui`](https://github.com/nesquena/hermes-webui). Hermes WebUI is MIT-licensed. Full attribution is documented in [CREDITS.md](CREDITS.md).
 
+## Usage
+
+- [Installation and usage](docs/instalacion.md) (in Spanish): from zero to a working screen.
+- [Runbook](docs/runbook.md) (in Spanish): what to do when the database, `orq`, or Observer do not respond.
+
 ## Documentation
 
 - [Product vision](PRODUCT-VISION.md)
