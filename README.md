@@ -25,6 +25,9 @@ Todo se lee del entorno (los nombres y sus valores por defecto viven en `interna
 | `OAW_DIRECCION` | dirección del servidor (por defecto `:8095`) |
 | `OAW_DATABASE_URL` | PostgreSQL; sin ella el panel funciona solo leyendo el motor |
 | `OAW_ORQ_BIN` | binario de `orq` (por defecto `orq`) |
+| `OAW_PLANTILLAS` | carpeta de las plantillas HTML (por defecto `web/templates`) |
+| `OAW_ESTATICOS` | carpeta de los archivos estáticos (por defecto `web/static`) |
+| `OAW_MIGRACIONES` | carpeta de las migraciones SQL (por defecto `migrations`) |
 | `OAW_OBSERVER_URL` | API de Observer-LLM; sin ella la pantalla de capacidad avisa de que falta |
 | `OAW_OBSERVER_USUARIO` / `OAW_OBSERVER_CLAVE` | sesión con la que se consulta Observer |
 
@@ -48,6 +51,11 @@ Todo se lee del entorno (los nombres y sus valores por defecto viven en `interna
 ## Inspiraciones y créditos
 
 OAW toma ideas de `agent-orchestrator`, Orque y [`hermes-webui`](https://github.com/nesquena/hermes-webui). Hermes WebUI se distribuye bajo MIT. Las atribuciones completas están en [CREDITS.md](CREDITS.md).
+
+## Uso
+
+- [Instalación y uso](docs/instalacion.md): de cero a la pantalla funcionando (requisitos, configuración, base de datos, pruebas en Docker).
+- [Runbook](docs/runbook.md): qué hacer cuando algo no responde (base, `orq`, Observer), respaldos, rotar claves y actualizar.
 
 ## Documentación
 
